@@ -185,6 +185,11 @@ merged image from Chrome or Edge over USB, without PlatformIO. Details:
 To check a new unit, the F0 test firmware (`-e f0test`) has a serial menu for colors, refresh,
 sleep, sensors and buttons ([`docs/F0-TEST.md`](docs/F0-TEST.md)).
 
+### Frame and wall mount
+
+A 3D-printable frame for the E1002 that works as a wall mount or a desk stand is on Printables:
+[Seeed reTerminal E1002 frame – wall mount & desk stand](https://www.printables.com/model/1924398-seeed-reterminal-e1002-frame-wall-mount-desk-stand).
+
 ## Development
 
 Requirements: Node.js 22+, corepack (ships with Node), Python 3 with PlatformIO for the firmware.
