@@ -10,6 +10,8 @@ the server into a compact frame (`.eif`, 4 bits per pixel, zlib) and the device 
 finished frame, draws it and goes back to deep sleep. No cloud account, no rendering on the
 microcontroller, and the same frame you see in the web preview is what the panel shows.
 
+![Render previews: family board, week calendar, kids' savings, weather, steps, charts](docs/images/screens.png)
+
 > inkhub is an independent community project. It is not affiliated with, endorsed by or
 > supported by Seeed Studio, E Ink or any other company named here.
 
