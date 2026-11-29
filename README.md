@@ -242,10 +242,10 @@ vulnerability privately: [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE), with an additional disclaimer: flashing custom firmware is at your own risk and
-may brick the device or void its warranty, battery figures are estimates, the Garmin connector uses
-unofficial endpoints, and you are responsible for the personal data you store. Read
-[`LICENSE`](LICENSE) before using inkhub. Bundled fonts, icons and third-party libraries keep their
+[MIT](LICENSE), together with the [disclaimer](DISCLAIMER.md): flashing custom firmware is at your
+own risk and may brick the device or void its warranty, battery figures are estimates, the Garmin
+connector uses unofficial endpoints, and you are responsible for the personal data you store. Read
+both before using inkhub. Bundled fonts, icons and third-party libraries keep their
 own licenses ([`docs/LICENSES.md`](docs/LICENSES.md)).
 
 ## Credits
