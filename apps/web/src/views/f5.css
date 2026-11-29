@@ -1,0 +1,47 @@
+/* F5: battery chart, device settings (playlist, rules, buttons), firmware */
+
+.f5-chart { margin: 4px 0 12px; }
+.f5-chart figcaption { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+.f5-chart svg { display: block; width: 100%; height: 96px; overflow: visible; }
+.f5-grid { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.f5-grid.low { stroke: var(--danger); stroke-dasharray: 3 3; opacity: 0.5; }
+.f5-axis { font-size: 9px; fill: var(--ink-3); }
+.f5-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.f5-usb { fill: var(--accent-soft); stroke: none; }
+.f5-legend { display: inline-flex; align-items: center; gap: 4px; }
+.f5-usb-dot { display: inline-block; width: 10px; height: 4px; background: var(--accent-soft); border: 1px solid var(--accent); }
+.pill.warn { background: var(--warn-soft); color: var(--warn-ink); }
+
+.f5-section { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.f5-section > summary { cursor: pointer; font-weight: 600; padding: 4px 0; list-style-position: inside; }
+.f5-section[open] > summary { margin-bottom: 8px; }
+.f5-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.f5-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.f5-item.off { opacity: 0.6; }
+.f5-item.current { border-color: var(--accent); }
+.f5-item-main { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.f5-item-name { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f5-icon-btn { width: 32px; height: 32px; padding: 0; }
+.f5-days { display: inline-flex; gap: 3px; flex-wrap: wrap; }
+.f5-day { min-width: 32px; height: 30px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); font-size: 12px; font-weight: 500; padding: 0 4px; }
+.f5-day.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.f5-time { width: 104px; }
+.f5-buttons { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 6px 8px; align-items: start; }
+.f5-buttons .head { font-size: 12px; color: var(--ink-2); }
+.f5-buttons .key { font-size: 13px; font-weight: 500; padding-top: 9px; }
+.f5-buttons .cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.f5-buttons select, .f5-buttons input { width: 100%; }
+.f5-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.f5-fw-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.f5-fw-table th, .f5-fw-table td { text-align: left; padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: middle; }
+.f5-fw-table th { font-weight: 500; color: var(--ink-2); border-top: none; }
+
+@media (max-width: 639px) {
+  .f5-item { grid-template-columns: 1fr; }
+  /* buttons: stacked on a phone (key, then three presses) */
+  .f5-buttons { grid-template-columns: 1fr; }
+  .f5-buttons .head { display: none; }
+  .f5-buttons .key { padding-top: 8px; border-top: 1px solid var(--line); }
+  .f5-buttons .cell::before { content: attr(data-press); font-size: 12px; color: var(--ink-2); }
+  .f5-fw-table .hide-sm { display: none; }
+}

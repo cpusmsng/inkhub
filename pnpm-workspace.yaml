@@ -1,0 +1,16 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+onlyBuiltDependencies:
+  - esbuild
+
+# better-sqlite3 13 ships prebuilt N-API binaries (prebuilds/linux-x64, win32-x64, …).
+# Without this pnpm would run node-gyp because of binding.gyp, which fails without a C++ toolchain.
+ignoredBuiltDependencies:
+  - better-sqlite3
+
+# esp-web-tools 10.4.0 imports @material/web/*/internal/* from 2.2.x (moved in 2.3+)
+overrides:
+  'esp-web-tools>@material/web': 2.2.0

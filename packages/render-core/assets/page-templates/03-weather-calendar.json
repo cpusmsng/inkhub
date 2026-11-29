@@ -1,0 +1,17 @@
+{
+  "id": "weather-calendar",
+  "name": "Weather + calendar",
+  "description": "Current weather on the left, events for today and tomorrow on the right.",
+  "needs": ["Weather: Open-Meteo (the location is picked in the widget).", "Calendar: Google or ICS in Data sources."],
+  "page": {
+    "name": "Weather and calendar",
+    "background": "white",
+    "elements": [
+      { "id": "head", "type": "rect", "name": "Header", "x": 0, "y": 0, "w": 800, "h": 56, "style": { "fill": "black" } },
+      { "id": "today", "type": "datetime", "name": "Today", "x": 16, "y": 0, "w": 480, "h": 56, "props": { "format": "weekday_date", "size": 30, "bold": true, "color": "white", "valign": "middle" } },
+      { "id": "weather", "type": "weather", "name": "Weather", "x": 0, "y": 56, "w": 320, "h": 424, "props": { "preset": "current" } },
+      { "id": "sep", "type": "line", "name": "Line", "x": 320, "y": 72, "w": 0, "h": 392, "props": { "x2": 0, "y2": 392 }, "style": { "stroke": "black", "strokeWidth": 2 } },
+      { "id": "calendar", "type": "calendar", "name": "Calendar", "x": 328, "y": 56, "w": 472, "h": 424, "props": { "view": "today_tomorrow", "accent": "red" } }
+    ]
+  }
+}

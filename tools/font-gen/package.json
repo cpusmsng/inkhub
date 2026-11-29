@@ -1,0 +1,15 @@
+{
+  "name": "@inkhub/font-gen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generates 1-bit fonts for the firmware (firmware/lib/gfx/font_data.h) from the bundled DejaVu fonts",
+  "scripts": {
+    "start": "tsx src/gen.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.1.0",
+    "tsx": "^4.23.15"
+  }
+}

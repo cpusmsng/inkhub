@@ -1,0 +1,8 @@
+{
+  "kind": "calendar#calendarList",
+  "items": [
+    { "id": "alex@example.com", "summary": "alex@example.com", "backgroundColor": "#9fe1e7", "colorId": "14", "primary": true, "accessRole": "owner" },
+    { "id": "family123@group.calendar.google.com", "summary": "Family", "backgroundColor": "#f83a22", "colorId": "3", "accessRole": "writer" },
+    { "id": "en.uk#holiday@group.v.calendar.google.com", "summary": "Public holidays", "backgroundColor": "#16a765", "colorId": "8", "accessRole": "reader" }
+  ]
+}

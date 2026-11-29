@@ -1,0 +1,18 @@
+{
+  "id": "clock-date",
+  "name": "Clock and date",
+  "description": "Analog clock, weekday, date and a countdown to Christmas.",
+  "needs": ["The clock shows the render time: on battery it refreshes on wake-up (~20 min)."],
+  "page": {
+    "name": "Clock and date",
+    "background": "white",
+    "elements": [
+      { "id": "clock", "type": "clock", "name": "Clock", "x": 24, "y": 24, "w": 432, "h": 432, "style": { "fill": "white" }, "props": { "face": "classic", "numerals": "all" } },
+      { "id": "day", "type": "datetime", "name": "Day", "x": 480, "y": 72, "w": 300, "h": 80, "props": { "format": "custom", "pattern": "EEEE", "size": 56, "bold": true, "color": "red", "valign": "middle" } },
+      { "id": "date", "type": "datetime", "name": "Date", "x": 480, "y": 160, "w": 300, "h": 120, "props": { "format": "custom", "pattern": "d MMMM", "size": 36, "valign": "middle" } },
+      { "id": "year", "type": "datetime", "name": "Year", "x": 480, "y": 280, "w": 300, "h": 56, "props": { "format": "custom", "pattern": "yyyy", "size": 36, "color": "blue", "valign": "middle" } },
+      { "id": "sep", "type": "line", "name": "Line", "x": 480, "y": 360, "w": 296, "h": 0, "props": { "x2": 296, "y2": 0 }, "style": { "stroke": "black", "strokeWidth": 2 } },
+      { "id": "xmas", "type": "countdown", "name": "Until Christmas", "x": 480, "y": 376, "w": 300, "h": 64, "props": { "date": "2026-12-24", "template": "Until Christmas: {n} days", "size": 28, "color": "green", "valign": "middle" } }
+    ]
+  }
+}

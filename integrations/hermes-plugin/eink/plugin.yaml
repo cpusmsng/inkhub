@@ -1,0 +1,12 @@
+name: eink
+version: 3.0.0
+description: "🖥 E-ink display: board, full-screen messages, photos, steps, status"
+author: "Hermes"
+provides_tools:
+  - eink_board_add
+  - eink_show_text
+  - eink_show_image
+  - eink_status
+  - eink_board_done
+provides_hooks:
+  - pre_gateway_dispatch

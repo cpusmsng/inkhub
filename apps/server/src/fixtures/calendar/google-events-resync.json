@@ -1,0 +1,7 @@
+{
+  "kind": "calendar#events",
+  "items": [
+    { "id": "ev9", "status": "confirmed", "summary": "After resync", "start": { "dateTime": "2026-11-20T10:00:00+01:00" }, "end": { "dateTime": "2026-11-20T11:00:00+01:00" } }
+  ],
+  "nextSyncToken": "sync-3"
+}

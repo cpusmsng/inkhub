@@ -1,0 +1,17 @@
+{
+  "name": "@inkhub/weather-icons",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Recolors the Meteocons icons to the Spectra 6 palette (color, mono, inverse sets) into packages/render-core/assets/weather and builds preview sheets",
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@meteocons/svg-static": "0.1.0",
+    "@napi-rs/canvas": "^1.1.0",
+    "fast-xml-parser": "^5.12.0",
+    "tsx": "^4.23.15"
+  }
+}

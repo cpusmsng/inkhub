@@ -1,0 +1,7 @@
+{
+  "kind": "calendar#events",
+  "items": [
+    { "id": "h1", "status": "confirmed", "summary": "Public holiday", "start": { "date": "2026-11-17" }, "end": { "date": "2026-11-18" }, "transparency": "transparent" }
+  ],
+  "nextSyncToken": "hol-1"
+}

@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "inkhub-server",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "@inkhub/server",
+        "dev"
+      ],
+      "port": 3000,
+      "url": "http://localhost:3000"
+    },
+    {
+      "name": "inkhub-web",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "@inkhub/web",
+        "dev"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "inkhub-web-preview",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "@inkhub/web",
+        "exec",
+        "vite",
+        "preview"
+      ],
+      "port": 4173
+    }
+  ]
+}

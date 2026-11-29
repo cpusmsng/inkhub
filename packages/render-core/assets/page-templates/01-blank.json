@@ -1,0 +1,7 @@
+{
+  "id": "blank",
+  "name": "Blank",
+  "description": "A white page with no elements.",
+  "needs": [],
+  "page": { "name": "Blank", "background": "white", "elements": [] }
+}

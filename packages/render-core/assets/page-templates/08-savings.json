@@ -1,0 +1,11 @@
+{
+  "id": "savings",
+  "name": "Savings",
+  "description": "Kids' piggy banks (piggy, coins, thermometer, mountain…): how much they have, how much is left to the goal, level, streak and badges.",
+  "needs": [],
+  "page": {
+    "name": "Savings",
+    "background": "white",
+    "elements": [{ "id": "savings", "type": "savings", "name": "Savings", "x": 0, "y": 0, "w": 800, "h": 480 }]
+  }
+}

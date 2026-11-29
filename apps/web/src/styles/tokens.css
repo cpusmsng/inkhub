@@ -1,0 +1,151 @@
+/*
+ * inkhub — redesign tokens (2026-11)
+ * Location: apps/web/src/styles/tokens.css (imported first in main.tsx).
+ * The only place with UI colors. Components do not use hex values directly.
+ * PANEL colors (Spectra 6) do not belong here: they come from @inkhub/render-core (colorHex / palette.ts).
+ * Design: docs/redesign/REDESIGN.md
+ */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* surfaces */
+  --paper: #f3f2ee;        /* app background */
+  --surface: #ffffff;      /* cards, dialogs */
+  --surface-2: #f8f7f4;    /* sidebar, row hover, footers */
+  --sunken: #eceae4;       /* segments, button hover, desk under the preview */
+  --bezel: #2a2b2d;        /* display bezel */
+  --desk: radial-gradient(ellipse at 50% 30%, #f1f0ec 0%, #e6e4de 100%);
+  --canvas-desk: #e7e5df;  /* editor canvas */
+  --canvas-dot: #cfcbc1;
+
+  /* lines */
+  --line: #e4e2db;
+  --line-2: #d3d0c7;       /* field borders */
+
+  /* text */
+  --ink: #17181a;          /* text and the primary button */
+  --ink-2: #55534d;        /* secondary text */
+  --ink-3: #6b6862;        /* meta; still >= 4.5:1 on --paper */
+  --on-ink: #ffffff;
+
+  /* states (always in words too, not just color) */
+  --live: #0e7a4e;  --live-soft: #e2f1e8;  --live-ink: #0b5c3b;     /* online, on the display, done */
+  --warn: #c77700;  --warn-soft: #fbf0d9;  --warn-ink: #875008;     /* waiting, unpublished changes, asleep */
+  --danger: #b4322a; --danger-soft: #fbe8e5; --danger-ink: #7a1e17; /* error, offline, delete */
+  --info: #2157ba;  --info-soft: #e6edfa;                          /* scheduled, links */
+
+  /* editor and interaction */
+  --sel: #2f6bea;          /* element selection */
+  --guide: #e5484d;        /* guides, the "now" line */
+  --focus: #2157ba;
+  --scrim: rgba(23, 24, 26, 0.46);
+
+  /* depth */
+  --shadow-card-hover: 0 10px 30px -12px rgba(23, 24, 26, 0.18);
+  --shadow-pop: 0 20px 50px -10px rgba(23, 24, 26, 0.3), 0 0 0 1px var(--line);
+  --shadow-dialog: 0 40px 80px -20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-device: 0 30px 50px -24px rgba(23, 24, 26, 0.55);
+  --shadow-toast: 0 16px 40px rgba(23, 24, 26, 0.28);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #111213;
+  --surface: #1b1c1e;
+  --surface-2: #232427;
+  --sunken: #2a2b2e;
+  --bezel: #2a2b2d;
+  --desk: radial-gradient(ellipse at 50% 30%, #222326 0%, #161719 100%);
+  --canvas-desk: #151617;
+  --canvas-dot: #2a2b2e;
+  --line: #2e2f33;
+  --line-2: #3a3b3f;
+  --ink: #f2f1ec;
+  --ink-2: #b5b2a9;
+  --ink-3: #8e8b83;
+  --on-ink: #111213;
+  --live: #3ccb92;  --live-soft: #15322a;  --live-ink: #7fe3b6;
+  --warn: #e0a32e;  --warn-soft: #2e2414;  --warn-ink: #f1c37a;
+  --danger: #f2786b; --danger-soft: #3a1d19; --danger-ink: #ffb4aa;
+  --info: #7fa6f0;  --info-soft: #1a2540;
+  --sel: #5b8cf5;
+  --guide: #ff6369;
+  --focus: #7fa6f0;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 20px 50px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--line);
+  --shadow-dialog: 0 40px 80px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line);
+  --shadow-device: 0 30px 50px -24px rgba(0, 0, 0, 0.8);
+  --shadow-toast: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* without an explicit choice it follows the system */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #111213; --surface: #1b1c1e; --surface-2: #232427; --sunken: #2a2b2e;
+    --desk: radial-gradient(ellipse at 50% 30%, #222326 0%, #161719 100%);
+    --canvas-desk: #151617; --canvas-dot: #2a2b2e;
+    --line: #2e2f33; --line-2: #3a3b3f;
+    --ink: #f2f1ec; --ink-2: #b5b2a9; --ink-3: #8e8b83; --on-ink: #111213;
+    --live: #3ccb92; --live-soft: #15322a; --live-ink: #7fe3b6;
+    --warn: #e0a32e; --warn-soft: #2e2414; --warn-ink: #f1c37a;
+    --danger: #f2786b; --danger-soft: #3a1d19; --danger-ink: #ffb4aa;
+    --info: #7fa6f0; --info-soft: #1a2540;
+    --sel: #5b8cf5; --guide: #ff6369; --focus: #7fa6f0;
+    --scrim: rgba(0, 0, 0, 0.55);
+    --shadow-pop: 0 20px 50px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--line);
+    --shadow-dialog: 0 40px 80px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line);
+  }
+}
+
+/* theme independent */
+:root {
+  /* rule blocks in the Schedule (Schedule.dc.html), assigned stably per page;
+     text on them --on-rule, on yellow --on-rule-light */
+  --rule-1: #2157ba; --rule-2: #efde44; --rule-3: #0e7a4e; --rule-4: #b4322a; --rule-5: #6b4fbb; --rule-6: #0f7c86;
+  --on-rule: #ffffff; --on-rule-light: #17181a;
+  --hatch-a: color-mix(in srgb, var(--line-2) 90%, transparent);
+  --hatch-b: color-mix(in srgb, var(--sunken) 70%, transparent);
+
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-title: 28px;    /* screen title (mobile 22–26) */
+  --fs-dialog: 18px;
+  --fs-section: 15px;
+  --fs-body: 14px;     /* mobile 15 */
+  --fs-label: 13px;
+  --fs-meta: 12px;
+  --fs-overline: 11px; /* UPPERCASE, letter-spacing .04em */
+
+  --r-xs: 6px;    /* kbd, small tags */
+  --r-sm: 8px;    /* small buttons, menu items */
+  --r-md: 10px;   /* buttons, fields */
+  --r-lg: 14px;   /* list rows, tiles */
+  --r-xl: 20px;   /* cards */
+  --r-2xl: 22px;  /* dialogs, bottom sheets */
+  --r-pill: 999px;
+
+  --h-sm: 30px;   /* small button */
+  --h-md: 40px;   /* standard */
+  --h-lg: 54px;   /* main action on mobile */
+
+  --sidebar-w: 232px;
+  --content-max: 1160px;
+
+  --dur-fast: 120ms;
+  --dur-pop: 160ms;
+  --dur-sheet: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-pop: 0ms;
+    --dur-sheet: 0ms;
+  }
+}

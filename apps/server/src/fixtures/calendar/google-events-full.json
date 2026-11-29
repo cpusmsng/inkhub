@@ -1,0 +1,12 @@
+{
+  "kind": "calendar#events",
+  "summary": "alex@example.com",
+  "timeZone": "Europe/Berlin",
+  "items": [
+    { "id": "ev1", "status": "confirmed", "summary": "Dentist", "location": "Health center", "start": { "dateTime": "2026-11-09T09:00:00+01:00", "timeZone": "Europe/Berlin" }, "end": { "dateTime": "2026-11-09T09:30:00+01:00" } },
+    { "id": "ev2", "status": "confirmed", "summary": "Trip", "start": { "date": "2026-11-14" }, "end": { "date": "2026-11-16" } },
+    { "id": "ev3", "status": "confirmed", "summary": "Declined meeting", "start": { "dateTime": "2026-11-10T13:00:00+01:00" }, "end": { "dateTime": "2026-11-10T14:00:00+01:00" }, "attendees": [ { "email": "alex@example.com", "self": true, "responseStatus": "declined" }, { "email": "boss@example.com", "responseStatus": "accepted" } ] },
+    { "id": "ev4", "status": "confirmed", "summary": "Private", "visibility": "private", "start": { "dateTime": "2026-11-11T18:00:00+01:00" }, "end": { "dateTime": "2026-11-11T19:00:00+01:00" } }
+  ],
+  "nextSyncToken": "sync-1"
+}

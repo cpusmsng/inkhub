@@ -1,0 +1,43 @@
+# dependencies and builds
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# secrets – never in git
+.env
+.env.*
+!.env.example
+
+# runtime data (SQLite, uploads, frames, firmware, backups)
+/data/
+apps/server/data-dev/
+*.db
+*.db-wal
+*.db-shm
+
+# firmware
+firmware/.pio/
+firmware/.vscode/
+firmware/release/
+# stock firmware backups belong OUTSIDE the repo (docs/HARDWARE.md)
+stock-*.bin
+
+# python (Hermes plugin, scripts)
+__pycache__/
+*.pyc
+.venv/
+
+# tool output
+tools/**/out/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/worktrees/

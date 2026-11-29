@@ -1,0 +1,14 @@
+{
+  "id": "photos",
+  "name": "Photo album",
+  "description": "A full-screen photo, the next one every hour. Add photos in the album inspector.",
+  "needs": ["On battery the photo changes at the first wake-up after the window ends."],
+  "page": {
+    "name": "Photo album",
+    "background": "white",
+    "elements": [
+      { "id": "album", "type": "album", "name": "Album", "x": 0, "y": 0, "w": 800, "h": 480, "props": { "images": [], "intervalMin": 60 }, "render": { "mode": "dither", "dither": {} } },
+      { "id": "date", "type": "datetime", "name": "Date", "x": 560, "y": 432, "w": 232, "h": 40, "style": { "fill": "white", "radius": 8 }, "props": { "format": "weekday_date", "size": 22, "align": "center", "valign": "middle" } }
+    ]
+  }
+}

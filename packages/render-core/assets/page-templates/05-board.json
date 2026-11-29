@@ -1,0 +1,11 @@
+{
+  "id": "board",
+  "name": "Board",
+  "description": "Notes from the web, the PWA and Hermes (one in a large font, more as a list).",
+  "needs": [],
+  "page": {
+    "name": "Board",
+    "background": "white",
+    "elements": [{ "id": "board", "type": "board", "name": "Board", "x": 0, "y": 0, "w": 800, "h": 480 }]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@inkhub/render-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Renders a scene into an indexed frame, Spectra 6 palette, .eif encoding. Runs on the server (Skia) and in the browser (Canvas 2D).",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./fonts": {
+      "types": "./dist/fonts.d.ts",
+      "default": "./dist/fonts.js"
+    }
+  },
+  "files": ["dist", "assets"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "golden:update": "vitest run --mode golden"
+  },
+  "dependencies": {
+    "@inkhub/protocol": "workspace:*",
+    "@noble/hashes": "^2.4.0",
+    "fflate": "^0.8.3",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.1.0",
+    "pngjs": "^7.0.0",
+    "@types/pngjs": "^6.0.5"
+  }
+}

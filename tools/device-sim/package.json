@@ -1,0 +1,22 @@
+{
+  "name": "@inkhub/device-sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "reTerminal E1002 simulator: pair, sync, event, wait; saves received frames as PNG",
+  "bin": { "eink-sim": "./src/cli.ts" },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@inkhub/protocol": "workspace:*",
+    "@inkhub/render-core": "workspace:*",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/pngjs": "^6.0.5",
+    "tsx": "^4.23.15"
+  }
+}

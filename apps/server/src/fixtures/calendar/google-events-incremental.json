@@ -1,0 +1,9 @@
+{
+  "kind": "calendar#events",
+  "items": [
+    { "id": "ev1", "status": "cancelled" },
+    { "id": "ev4", "status": "confirmed", "summary": "Private (changed)", "visibility": "private", "start": { "dateTime": "2026-11-11T18:30:00+01:00" }, "end": { "dateTime": "2026-11-11T19:30:00+01:00" } },
+    { "id": "ev5", "status": "confirmed", "summary": "New event", "start": { "dateTime": "2026-11-12T07:00:00Z" }, "end": { "dateTime": "2026-11-12T08:00:00Z" } }
+  ],
+  "nextSyncToken": "sync-2"
+}

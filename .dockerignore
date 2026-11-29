@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/data-dev
+**/.vite
+.git
+data
+firmware
+tools/device-sim/out
+**/*.log
+.env
+.env.*
+!.env.example

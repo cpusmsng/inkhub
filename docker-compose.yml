@@ -1,0 +1,73 @@
+# inkhub: server + nginx (web app). Secrets only in .env (see .env.example).
+# Only limits.memory (some older docker-compose versions, e.g. on Synology NAS, reject `cpus`
+# with a NanoCPUs error), json-file logs 10m x 3.
+# nginx listens on 127.0.0.1:8310: put a TLS reverse proxy or tunnel in front.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  eink-server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+        BUILD_DATE: ${BUILD_DATE:-}
+    image: eink-server:latest
+    container_name: eink-server
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - DATA_DIR=/app/data
+      - SERVICE_URL=${SERVICE_URL:?set SERVICE_URL in .env}
+      - ALLOWED_ORIGINS=${SERVICE_URL}
+      - TZ_DISPLAY=${TZ_DISPLAY:-Europe/Berlin}
+      - AUTH_MODE=${AUTH_MODE:-password}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - MEMBER_PASSWORD=${MEMBER_PASSWORD:-}
+      - AUTH_PROXY_USER_HEADER=${AUTH_PROXY_USER_HEADER:-}
+      - AUTH_PROXY_ADMINS=${AUTH_PROXY_ADMINS:-}
+      - EXT_API_TOKENS=${EXT_API_TOKENS:-}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET:-}
+      - WEBHOOK_URL=${WEBHOOK_URL:-}
+      - SECRETS_KEY=${SECRETS_KEY:-}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - STT_MODEL=${STT_MODEL:-}
+      - VOICE_LANGUAGE=${VOICE_LANGUAGE:-en}
+      - WARNINGS_COUNTRY=${WARNINGS_COUNTRY:-slovakia}
+      - NODE_OPTIONS=--max-old-space-size=384
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    logging: *default-logging
+    volumes:
+      - ./data:/app/data
+
+  eink-nginx:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+        BUILD_DATE: ${BUILD_DATE:-}
+    image: eink-nginx:latest
+    container_name: eink-nginx
+    restart: unless-stopped
+    # localhost only: expose it through a TLS reverse proxy or tunnel
+    ports:
+      - "127.0.0.1:8310:80"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    logging: *default-logging
+    depends_on:
+      - eink-server
