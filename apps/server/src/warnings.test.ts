@@ -94,7 +94,7 @@ describe('WarningsService', () => {
       calls.push({ url: String(url), ua: new Headers(init?.headers).get('user-agent') });
       return okJson(FEED);
     }) as typeof fetch;
-    const s = new WarningsService(fetchFn, () => now);
+    const s = new WarningsService(fetchFn, () => now, { country: 'slovakia' });
     let updates = 0;
     s.onUpdate = () => updates++;
     expect(s.data()).toEqual({ items: [], fetchedAt: null });
@@ -118,7 +118,7 @@ describe('WarningsService', () => {
 
   it('data() hides warnings that have expired meanwhile; cacheKey changes when a warning starts', async () => {
     let now = new Date('2026-11-08T12:00:00Z');
-    const s = new WarningsService((async () => okJson(FEED)) as typeof fetch, () => now);
+    const s = new WarningsService((async () => okJson(FEED)) as typeof fetch, () => now, { country: 'slovakia' });
     await s.refresh();
     const k1 = s.cacheKey();
     now = new Date('2026-11-09T02:00:00Z');
@@ -136,7 +136,7 @@ describe('WarningsService', () => {
       calls++;
       return fail ? new Response('nope', { status: 503 }) : okJson(FEED);
     }) as typeof fetch;
-    const s = new WarningsService(fetchFn, () => now);
+    const s = new WarningsService(fetchFn, () => now, { country: 'slovakia' });
     await s.refresh();
     expect(calls).toBe(1);
     fail = true;
@@ -155,18 +155,18 @@ describe('WarningsService', () => {
   });
 
   it('an unexpected response is not stored', async () => {
-    const s = new WarningsService((async () => okJson({ error: 'x' })) as typeof fetch, () => NOW);
+    const s = new WarningsService((async () => okJson({ error: 'x' })) as typeof fetch, () => NOW, { country: 'slovakia' });
     await s.refresh();
     expect(s.has()).toBe(false);
   });
 
   it('regions(): codes from the feed fix the static list (Rožňava SK124)', async () => {
-    const s = new WarningsService((async () => okJson(FEED)) as typeof fetch, () => NOW);
+    const s = new WarningsService((async () => okJson(FEED)) as typeof fetch, () => NOW, { country: 'slovakia' });
     expect(s.regions().find((r) => r.name === 'Rožňava')?.code).toBe('SK124');
     const feed = clone();
     const a = feed.warnings![0]!.alert!;
     for (const i of a.info!) i.area = [{ areaDesc: 'Senec', geocode: [{ valueName: 'EMMA_ID', value: 'SK999' }] }];
-    const s2 = new WarningsService((async () => okJson(feed)) as typeof fetch, () => NOW);
+    const s2 = new WarningsService((async () => okJson(feed)) as typeof fetch, () => NOW, { country: 'slovakia' });
     await s2.refresh();
     const regs = s2.regions();
     expect(regs.filter((r) => r.name === 'Senec')).toEqual([{ code: 'SK999', name: 'Senec' }]);
@@ -178,7 +178,7 @@ describe('WarningsService', () => {
 describe('routes /api/warnings', () => {
   it('regions and data (the first call waits for the download); outage = 502', async () => {
     let fail = false;
-    const s = new WarningsService((async () => (fail ? new Response('x', { status: 500 }) : okJson(FEED))) as typeof fetch, () => NOW);
+    const s = new WarningsService((async () => (fail ? new Response('x', { status: 500 }) : okJson(FEED))) as typeof fetch, () => NOW, { country: 'slovakia' });
     const app = Fastify();
     let guarded = 0;
     warningsRoutes(app, s, async () => void guarded++);
@@ -192,7 +192,7 @@ describe('routes /api/warnings', () => {
     await app.close();
 
     fail = true;
-    const s2 = new WarningsService((async () => new Response('x', { status: 500 })) as typeof fetch, () => NOW);
+    const s2 = new WarningsService((async () => new Response('x', { status: 500 })) as typeof fetch, () => NOW, { country: 'slovakia' });
     const app2 = Fastify();
     warningsRoutes(app2, s2, async () => {});
     const e = await app2.inject({ method: 'GET', url: '/api/warnings' });

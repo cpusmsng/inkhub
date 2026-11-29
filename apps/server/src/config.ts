@@ -64,7 +64,8 @@ const Env = z.object({
   /** speech-to-text language (ISO 639-1, e.g. `en`, `de`, `sk`) */
   VOICE_LANGUAGE: z.string().regex(/^[a-z]{2}$/, 'VOICE_LANGUAGE must be an ISO 639-1 code, e.g. en').default('en'),
   /** MeteoAlarm country feed for weather warnings (`feeds-<country>`, e.g. `united-kingdom`, `germany`) */
-  WARNINGS_COUNTRY: z.string().regex(/^[a-z-]{2,40}$/, 'WARNINGS_COUNTRY must be a MeteoAlarm feed name, e.g. germany').default('slovakia'),
+  /** empty = off (MeteoAlarm covers Europe only); can be changed in the web (Data sources → Weather) */
+  WARNINGS_COUNTRY: z.string().regex(/^([a-z-]{2,40})?$/, 'WARNINGS_COUNTRY must be a MeteoAlarm feed name, e.g. germany, or empty').default(''),
 
   GIT_COMMIT: z.string().default('dev'),
   BUILD_DATE: z.string().default(''),

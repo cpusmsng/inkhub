@@ -106,7 +106,7 @@ export function SourcesEditor() {
     if (page.sources[id]) return setErr(`Source "${id}" already exists`);
     setErr(null);
     let src: DataSource;
-    if (type === 'weather') src = { type, location: { lat: 51.5074, lon: -0.1278, name: 'London' } };
+    if (type === 'weather') src = { type, location: { lat: 22.5431, lon: 114.0579, name: 'Shenzhen' } };
     else if (type === 'push') {
       if (!/^[\w.-]{1,64}$/.test(pushKey)) return setErr('Push key: letters, digits, . _ -');
       src = { type, key: pushKey };

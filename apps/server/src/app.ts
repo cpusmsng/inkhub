@@ -1,4 +1,5 @@
 import cookie from '@fastify/cookie';
+import { AppSettings } from './services/app-settings.js';
 import multipart from '@fastify/multipart';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { ZodError } from 'zod';
@@ -72,6 +73,8 @@ export interface App {
   voice: VoiceService;
   garmin: GarminConnector;
   savings: SavingsService;
+  warnings: WarningsService;
+  settings: AppSettings;
   auth: Auth;
 }
 
@@ -97,7 +100,9 @@ export async function buildApp({ config, db, fetchFn, now = () => new Date(), lo
   const weather = new WeatherService(weatherProvider ?? new OpenMeteoProvider(fetchFn ?? fetch), fetchFn ?? fetch, config.tz, now);
   const icons = await loadIcons();
   const pushKv = new KvStore(db, now);
-  const warnings = new WarningsService(fetchFn ?? fetch, now, { country: config.warningsCountry });
+  // admin settings from the web (env values are the defaults)
+  const appSettings = new AppSettings(db, now, { voiceLanguage: config.voiceLanguage, warningsCountry: config.warningsCountry });
+  const warnings = new WarningsService(fetchFn ?? fetch, now, { country: () => appSettings.warningsCountry() });
   // calendar: ICS and Google, background sync (start() in index.ts), the renderer reads the cache
   const calendar = new CalendarService(db, fetchFn ?? fetch, config, now);
   // custom sources (HTTP/webhook) and scripts in the QuickJS sandbox
@@ -158,7 +163,7 @@ export async function buildApp({ config, db, fetchFn, now = () => new Date(), lo
   const voice = new VoiceService(db, config.dataDir, now, {
     apiKey: config.openaiApiKey,
     model: config.sttModel,
-    language: config.voiceLanguage,
+    language: () => appSettings.voiceLanguage(),
     fetchFn: fetchFn ?? fetch,
     sleep,
     // voice commands: savings ("savings, add 5 euros for Ben"), then any others from tests
@@ -271,7 +276,7 @@ export async function buildApp({ config, db, fetchFn, now = () => new Date(), lo
   app.get('/api/me', { preHandler: auth }, async (req) => ({ user: req.user, authMode: config.devAuthUser ? 'dev' : authn.mode }));
   deviceRoutes(app, db, display, hub, monitor, now, firmware, voice, battery);
   apiRoutes(app, db, display, hub, auth, admin, now);
-  webRoutes(app, db, hub, auth, admin, weather);
+  webRoutes(app, db, hub, auth, admin, weather, appSettings, warnings);
   extRoutes(app, db, hub, new ExtTokenValidator(config), now, savings);
   warningsRoutes(app, warnings, auth);
   calendarRoutes(app, db, calendar, auth, admin, config);
@@ -284,5 +289,5 @@ export async function buildApp({ config, db, fetchFn, now = () => new Date(), lo
   savingsRoutes(app, savings, auth, admin, (req, action, detail) => hub.audit({ name: req.user?.name || req.user?.email || 'web', audit: req.user?.email ?? '?', source: 'web' }, action, detail));
   connectorRoutes(app, connectors, admin, (req, action, detail) => hub.audit({ name: req.user?.name || req.user?.email || 'web', audit: req.user?.email ?? '?', source: 'web' }, action, detail));
 
-  return { app, display, hub, monitor, calendar, sources, voice, garmin, savings, auth: authn };
+  return { app, display, hub, monitor, calendar, sources, voice, garmin, savings, warnings, settings: appSettings, auth: authn };
 }

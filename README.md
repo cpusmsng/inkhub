@@ -41,7 +41,8 @@ range of devices. Expect rough edges, and back up your stock firmware before fla
   and ready-made source templates.
 - Calendar from ICS URLs (Google, iCloud, Outlook, Nextcloud…) or Google Calendar via OAuth
   (read-only scopes).
-- Weather from Open-Meteo (forecast, air quality, pollen) and MeteoAlarm weather warnings.
+- Weather from Open-Meteo anywhere in the world (forecast, air quality, pollen; default location
+  Shenzhen) and MeteoAlarm weather warnings for European countries (off until a country is set).
 
 **Family features**
 - Family board: short notes that stay on the display until someone marks them as done (double
@@ -49,11 +50,11 @@ range of devices. Expect rough edges, and back up your stock firmware before fla
 - Full-screen messages and photos with duration ("until evening", "until confirmed"), scheduling,
   sounds and share-to-display from the phone (PWA share target).
 - Voice notes: hold the green button, the device records Ogg Opus on the device, the server
-  transcribes it (OpenAI speech-to-text) and puts it on the board.
+  transcribes it (OpenAI speech-to-text, language set in the web) and puts it on the board.
 - Steps for the whole family, from the Garmin connector (including kids' Garmin Jr. accounts) or
   pushed by scripts.
 - Kids' savings: a piggy bank per kid with goals, levels, weekly streaks, badges, interest,
-  announcements on the board and voice commands ("Savings, add 5 euros to Ben").
+  announcements on the board and voice commands in English ("Savings, add 5 euros to Ben").
 
 **Automation and integrations**
 - Ext API with Bearer tokens for agents and scripts (built for the Hermes agent, works with
@@ -152,10 +153,10 @@ All variables are documented in [`.env.example`](.env.example).
 | `SECRETS_KEY` | – | 64 hex characters; encrypts calendar and connector secrets |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | – | optional Google Calendar OAuth client |
 | `GOOGLE_REDIRECT_URI` | `<SERVICE_URL>/api/connectors/google/callback` | override of the OAuth redirect |
-| `WARNINGS_COUNTRY` | `slovakia` | MeteoAlarm country feed for weather warnings (e.g. `germany`) |
+| `WARNINGS_COUNTRY` | empty (off) | default MeteoAlarm country feed for weather warnings (e.g. `germany`; Europe only); changeable in the web |
 | `OPENAI_API_KEY` | – | optional, transcription of voice notes |
 | `STT_MODEL` | `gpt-4o-transcribe` | speech-to-text model |
-| `VOICE_LANGUAGE` | `en` | spoken language of voice notes and voice commands |
+| `VOICE_LANGUAGE` | `en` | default spoken language of voice notes; changeable in the web (savings voice commands are English) |
 | `ALLOWED_ORIGINS` | `SERVICE_URL` | allowed origins for the CSRF check (`docker-compose.yml` sets it to `SERVICE_URL`) |
 
 ## Firmware

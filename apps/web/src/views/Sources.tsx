@@ -17,6 +17,7 @@ import { ConnectorCatalog, connectorTone, GarminConnectDialog, GarminDetail } fr
 import { Savings } from './Savings';
 import { euro, savingsApi } from '../api-savings';
 import { SourcesSettings } from './SourcesSettings';
+import { WarningsCountrySetting } from './GeneralSettings';
 
 /**
  * Data sources (REDESIGN 4.9): grouped list on the left, detail on the right (`#/sources/<section>`).
@@ -159,9 +160,10 @@ function Weather() {
       </header>
       <ul className="src-info">
         <li>Weather comes from Open-Meteo without a key. You pick the location right in the Weather widget in the editor.</li>
-        <li>Weather warnings are picked by region in the Warnings widget.</li>
+        <li>Weather warnings (MeteoAlarm, Europe only) are picked by region in the Warnings widget once a country is set below.</li>
         <li>Add your own data (a sensor temperature, JSON from another system) as a custom source.</li>
       </ul>
+      <WarningsCountrySetting />
     </div>
   );
 }

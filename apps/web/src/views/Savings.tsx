@@ -11,6 +11,7 @@ import { Segmented } from '../ui/Choice';
 import { Field } from '../ui/Field';
 import { askConfirm } from '../ui/imperative';
 import { useToast } from '../ui/Toast';
+import { VoiceLanguageSetting } from './GeneralSettings';
 
 /**
  * Kids' savings: a parent records what the kids handed over (or spent), and the display shows their
@@ -371,6 +372,7 @@ function VoiceSettings({ config, save }: { config: SavingsConfig; save: (patch: 
               Save
             </Button>
           </form>
+          <VoiceLanguageSetting />
           <VoiceHelp hotword={config.voiceHotword} />
         </>
       )}

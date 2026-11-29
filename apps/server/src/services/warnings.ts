@@ -19,7 +19,8 @@ import type { FetchFn } from '../fetch-fn.js';
  */
 
 export const WARNINGS_TTL_MS = 10 * 60_000;
-export const DEFAULT_WARNINGS_COUNTRY = 'slovakia';
+/** '' = warnings off (MeteoAlarm covers Europe only); the admin picks a country in the web */
+export const DEFAULT_WARNINGS_COUNTRY = '';
 export const meteoAlarmUrl = (country: string) => `https://feeds.meteoalarm.org/api/v1/warnings/feeds-${encodeURIComponent(country)}`;
 export const METEOALARM_SK_URL = meteoAlarmUrl('slovakia');
 const TIMEOUT_MS = 15_000;
@@ -297,8 +298,9 @@ async function getJson(fetchFn: FetchFn, url: string): Promise<unknown> {
 }
 
 export interface WarningsOptions {
-  /** MeteoAlarm country feed (`feeds-<country>`), e.g. `slovakia`, `germany`, `united-kingdom` */
-  country?: string;
+  /** MeteoAlarm country feed (`feeds-<country>`), e.g. `slovakia`, `germany`, `united-kingdom`; '' = off.
+   *  A function = read on every use (web setting). */
+  country?: string | (() => string);
   /** preferred CAP `info` language (ISO 639-1); falls back to English */
   language?: string;
   /** full feed URL (tests); overrides `country` */
@@ -311,6 +313,8 @@ export class WarningsService {
   private failedAt = 0;
   /** regions that came in the feed (they fix the static list) */
   private seen = new Map<string, string>();
+  /** country the cache belongs to (a changed setting drops the cache) */
+  private cachedFor: string | null = null;
   onUpdate: () => void = () => {};
 
   constructor(
@@ -320,7 +324,23 @@ export class WarningsService {
   ) {}
 
   get country(): string {
-    return this.opts.country ?? DEFAULT_WARNINGS_COUNTRY;
+    const c = typeof this.opts.country === 'function' ? this.opts.country() : this.opts.country;
+    return c ?? DEFAULT_WARNINGS_COUNTRY;
+  }
+
+  /** false = no country set (and no test URL): no download, no warnings */
+  get enabled(): boolean {
+    return !!this.opts.url || !!this.country;
+  }
+
+  /** Drops data of another country after the setting changed. */
+  private syncCountry(): void {
+    const c = this.opts.url ?? this.country;
+    if (this.cachedFor === c) return;
+    this.cachedFor = c;
+    this.cache = null;
+    this.seen.clear();
+    this.failedAt = 0;
   }
 
   private get url(): string {
@@ -329,15 +349,18 @@ export class WarningsService {
 
   /** Synchronously from the cache, without expired items. Before the first download `fetchedAt: null`. */
   data(): WarningsData {
-    if (!this.cache) return { items: [], fetchedAt: null };
+    this.syncCountry();
+    if (!this.enabled || !this.cache) return { items: [], fetchedAt: null };
     const nowMs = this.now().getTime();
     return { items: this.cache.items.filter((i) => !i.expires || Date.parse(i.expires) > nowMs), fetchedAt: this.cache.fetchedAt };
   }
 
   /** true when data is in the cache (even older than the TTL). */
   has(): boolean {
-    return this.cache !== null;
-  }
+    this.syncCountry();
+    // off = nothing to wait for (the widget shows no warnings instead of "loading")
+    return !this.enabled || this.cache !== null;
+}
 
   /**
    * Part of the frame cache key: changes after a new download, when a warning expires or starts
@@ -351,6 +374,8 @@ export class WarningsService {
 
   /** Fetches in the background if missing or older than the TTL. Errors do not block rendering. */
   ensure(): void {
+    this.syncCountry();
+    if (!this.enabled) return;
     const nowMs = this.now().getTime();
     if (this.cache?.fetchedAt && nowMs - Date.parse(this.cache.fetchedAt) < WARNINGS_TTL_MS) return;
     // after an error retry in 2 min at the earliest (do not flood the API)
@@ -360,9 +385,14 @@ export class WarningsService {
   }
 
   async refresh(): Promise<void> {
+    this.syncCountry();
+    if (!this.enabled) return;
+    const forCountry = this.cachedFor;
     try {
       const feed = (await getJson(this.fetchFn, this.url)) as MeteoAlarmFeed;
       if (!feed || typeof feed !== 'object' || !Array.isArray(feed.warnings)) throw new Error('unexpected MeteoAlarm format');
+      // the setting changed while downloading: throw the result away
+      if (forCountry !== (this.opts.url ?? this.country)) return;
       const now = this.now();
       const items = parseMeteoAlarm(feed, now, this.opts.language ?? 'en');
       for (const it of items) for (const r of it.regions) if (r.code && r.name) this.seen.set(r.code, r.name);
@@ -376,6 +406,8 @@ export class WarningsService {
 
   /** Regions for the picker in the widget (static list + codes from the feed), alphabetically. */
   regions(): WarningRegion[] {
+    this.syncCountry();
+    if (!this.enabled) return [];
     const byCode = new Map<string, string>((STATIC_REGIONS[this.country] ?? []).map((r) => [r.code, r.name]));
     for (const [code, name] of this.seen) {
       // the same region under another code (e.g. Rožňava): the feed's code wins

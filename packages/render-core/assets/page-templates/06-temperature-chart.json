@@ -2,11 +2,11 @@
   "id": "temperature-chart",
   "name": "Temperature chart",
   "description": "Current temperature, a gauge and a line chart for the next 24 hours.",
-  "needs": ["Data source “weather” (Open-Meteo, London – change it on the Data tab in the editor)."],
+  "needs": ["Data source “weather” (Open-Meteo, Shenzhen – change it on the Data tab in the editor)."],
   "page": {
     "name": "Temperature chart",
     "background": "white",
-    "sources": { "weather": { "type": "weather", "location": { "lat": 51.5074, "lon": -0.1278, "name": "London" } } },
+    "sources": { "weather": { "type": "weather", "location": { "lat": 22.5431, "lon": 114.0579, "name": "Shenzhen" } } },
     "elements": [
       { "id": "title", "type": "text", "name": "Title", "x": 24, "y": 16, "w": 470, "h": 48, "props": { "text": "Temperature · {{ weather.place }}", "size": 32, "bold": true, "valign": "middle" } },
       { "id": "time", "type": "datetime", "name": "Date", "x": 496, "y": 16, "w": 280, "h": 48, "props": { "format": "weekday_date", "size": 22, "align": "right", "valign": "middle" } },

@@ -128,8 +128,8 @@ export interface VoiceBoard {
 export interface VoiceOptions {
   apiKey: string | null;
   model: string;
-  /** speech-to-text language (ISO 639-1, default `en`) */
-  language?: string;
+  /** speech-to-text language (ISO 639-1, default `en`); a function = read on every transcription (web setting) */
+  language?: string | (() => string);
   fetchFn: typeof fetch;
   board: VoiceBoard;
   commands?: VoiceCommandHandler[];
@@ -165,7 +165,8 @@ export class VoiceService {
   }
 
   get language(): string {
-    return this.opts.language || DEFAULT_VOICE_LANGUAGE;
+    const l = typeof this.opts.language === 'function' ? this.opts.language() : this.opts.language;
+    return l || DEFAULT_VOICE_LANGUAGE;
   }
 
   path(id: number): string {

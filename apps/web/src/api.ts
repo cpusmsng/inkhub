@@ -248,6 +248,17 @@ export interface WebhookDelivery {
   nextAt: string | null;
 }
 
+/** Admin settings changeable in the web; `*Default` = the server's env value. */
+export interface GeneralSettings {
+  voiceLanguage: string;
+  voiceLanguageDefault: string;
+  voiceLanguages: { code: string; name: string }[];
+  /** MeteoAlarm feed name; '' = warnings off */
+  warningsCountry: string;
+  warningsCountryDefault: string;
+  warningsCountries: string[];
+}
+
 export interface Settings {
   webhookUrl: string | null;
   webhookSigned: boolean;
@@ -344,6 +355,8 @@ export const api = {
   settings: () => request<Settings>('GET', '/api/settings'),
   saveSettings: (webhookUrl: string) => request<{ webhookUrl: string | null }>('PUT', '/api/settings', { webhookUrl }),
   testWebhook: () => request<{ ok: boolean; status: number | null; error: string | null }>('POST', '/api/settings/webhook-test', {}),
+  generalSettings: () => request<GeneralSettings>('GET', '/api/settings/general'),
+  saveGeneralSettings: (patch: { voiceLanguage?: string | null; warningsCountry?: string | null }) => request<GeneralSettings>('PUT', '/api/settings/general', patch),
 
   calendarSources: () => request<CalendarSources>('GET', '/api/calendar/sources'),
   addIcs: (body: { name: string; url: string; color?: string }) =>

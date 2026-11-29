@@ -41,7 +41,7 @@ services:
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - STT_MODEL=${STT_MODEL:-}
       - VOICE_LANGUAGE=${VOICE_LANGUAGE:-en}
-      - WARNINGS_COUNTRY=${WARNINGS_COUNTRY:-slovakia}
+      - WARNINGS_COUNTRY=${WARNINGS_COUNTRY:-}
       - NODE_OPTIONS=--max-old-space-size=384
     deploy:
       resources:

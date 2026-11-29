@@ -33,10 +33,10 @@ Building the images one after the other keeps memory usage low on small hosts.
 | `WEBHOOK_URL` | where outgoing webhooks go (can also be changed in the web app) |
 | `SECRETS_KEY` | `openssl rand -hex 32`, encrypts calendar and connector secrets in the DB |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | optional: Google Calendar OAuth (`docs/GOOGLE-CALENDAR.md`) |
-| `WARNINGS_COUNTRY` | optional: MeteoAlarm country feed for weather warnings, e.g. `germany` (default `slovakia`) |
+| `WARNINGS_COUNTRY` | optional: default MeteoAlarm country feed for weather warnings, e.g. `germany` (default empty = off, Europe only); admins can change it in the web |
 | `OPENAI_API_KEY` | optional: transcription of voice notes; without it recordings are only stored and transcribed once the key is set |
 | `STT_MODEL` | optional, default `gpt-4o-transcribe` |
-| `VOICE_LANGUAGE` | optional, spoken language of voice notes, default `en` |
+| `VOICE_LANGUAGE` | optional, default spoken language of voice notes, `en`; admins can change it in the web |
 
 **Proxy mode:** the server trusts the user header as is. Make sure the server and nginx are
 reachable only through your forward-auth proxy, and that the proxy overwrites the header on

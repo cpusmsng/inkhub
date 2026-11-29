@@ -175,7 +175,7 @@ export const WeatherDayConfig = z.object({
 });
 export type WeatherDayConfig = z.infer<typeof WeatherDayConfig>;
 export const WeatherProps = z.object({
-  location: WeatherLocation.default({ lat: 51.5074, lon: -0.1278, name: 'London' }),
+  location: WeatherLocation.default({ lat: 22.5431, lon: 114.0579, name: 'Shenzhen' }),
   preset: WeatherPreset.default('current'),
   /** color = color icons, mono = black and white, inverse = white on dark (like "Reverse" in SenseCraft) */
   iconSet: z.enum(['color', 'mono', 'inverse']).default('color'),

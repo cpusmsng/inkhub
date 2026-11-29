@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { type AppSettings, VOICE_LANGUAGE_RE, WARNINGS_COUNTRY_RE } from '../services/app-settings.js';
+import type { WarningsService } from '../services/warnings.js';
 import { readFile } from 'node:fs/promises';
 import { asc, eq } from 'drizzle-orm';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
@@ -34,7 +36,7 @@ function actorOf(req: FastifyRequest): Actor {
   return { name: u?.name || u?.email || 'web', audit: u?.email ?? '?', source: 'web' };
 }
 
-export function webRoutes(app: FastifyInstance, db: Db, hub: Hub, auth: Guard, admin: Guard, weather?: WeatherService) {
+export function webRoutes(app: FastifyInstance, db: Db, hub: Hub, auth: Guard, admin: Guard, weather?: WeatherService, appSettings?: AppSettings, warnings?: WarningsService) {
   // ── data sources: values for bindings in the editor (field tree) ───────────
   app.post('/api/data/preview', { preHandler: auth }, async (req) => {
     const body = z.object({ sources: z.record(SourceId, DataSource).default({}), script: z.string().max(100000).nullable().optional() }).parse(req.body ?? {});
@@ -250,6 +252,27 @@ export function webRoutes(app: FastifyInstance, db: Db, hub: Hub, auth: Guard, a
     hub.webhooks.setUrl(body.webhookUrl || null);
     hub.audit(actorOf(req), 'settings.webhook', { url: body.webhookUrl });
     return { webhookUrl: hub.webhooks.url() };
+  });
+  /** General settings (speech-to-text language, MeteoAlarm country); env values are the defaults. */
+  app.get('/api/settings/general', { preHandler: admin }, async (_req, reply) => {
+    if (!appSettings) return reply.code(404).send({ error: 'Not available' });
+    return appSettings.view();
+  });
+  app.put('/api/settings/general', { preHandler: admin }, async (req, reply) => {
+    if (!appSettings) return reply.code(404).send({ error: 'Not available' });
+    const body = z
+      .object({
+        voiceLanguage: z.string().regex(VOICE_LANGUAGE_RE, 'Language must be a two-letter ISO 639-1 code, e.g. en').nullable().optional(),
+        warningsCountry: z.string().trim().toLowerCase().regex(WARNINGS_COUNTRY_RE, 'Country must be a MeteoAlarm feed name, e.g. germany (empty = off)').nullable().optional(),
+      })
+      .parse(req.body);
+    appSettings.set(body);
+    hub.audit(actorOf(req), 'settings.general', body);
+    if (body.warningsCountry !== undefined) {
+      warnings?.ensure();
+      hub.display.invalidate();
+    }
+    return appSettings.view();
   });
   /** Test delivery (event eink.test; Hermes ignores it by its event filter but answers 2xx). */
   app.post('/api/settings/webhook-test', { preHandler: admin }, async (_req, reply) => {
